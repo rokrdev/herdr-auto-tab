@@ -22,7 +22,7 @@ setup() {
 
 @test "skips_manually_renamed_tab" {
   cd "$project_dir"
-  export HERDR_STUB_TABS='{"result":{"tabs":[{"tab_id":"tab-123","label":"foo-fish"}]}}'
+  export HERDR_STUB_TABS='{"result":{"tabs":[{"tab_id":"tab-123","label":"1"}]}}'
 
   run "$BATS_TEST_DIRNAME/../bin/rename" fish
 
