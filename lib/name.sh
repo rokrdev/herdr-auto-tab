@@ -4,7 +4,13 @@
 
 tab_rename_prefix() {
   local cwd=${1:-$PWD}
-  basename "$cwd"
+  local git_root
+
+  if git_root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null); then
+    basename "$git_root"
+  else
+    basename "$cwd"
+  fi
 }
 
 tab_rename_program() {
