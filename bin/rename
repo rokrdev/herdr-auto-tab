@@ -11,6 +11,11 @@ if [[ -z ${HERDR_TAB_ID:-} ]]; then
   exit 64
 fi
 
+if [[ -z ${HERDR_PLUGIN_STATE_DIR:-} ]]; then
+  runtime_dir=${TMPDIR:-/tmp}
+  export HERDR_PLUGIN_STATE_DIR="$runtime_dir/herdr-project-program-rename/$HERDR_TAB_ID"
+fi
+
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # shellcheck source=../lib/name.sh
 source "$script_dir/../lib/name.sh"
