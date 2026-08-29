@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -n ${HERDR_STUB_LOG:-} ]]; then
+  printf '%s\n' "$*" >>"$HERDR_STUB_LOG"
+fi
+
+if [[ ${1:-} == "tab" && ${2:-} == "list" ]]; then
+  printf '%s\n' "${HERDR_STUB_TABS:-{\"result\":{\"tabs\":[]}}}"
+fi

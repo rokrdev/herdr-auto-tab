@@ -1,0 +1,6 @@
+id = "herdr-project-program-rename"
+name = "Herdr Project-Program Rename"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Name Herdr tabs from the current project and foreground program."
+platforms = ["linux", "macos"]
