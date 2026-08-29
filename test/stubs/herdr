@@ -6,5 +6,9 @@ if [[ -n ${HERDR_STUB_LOG:-} ]]; then
 fi
 
 if [[ ${1:-} == "tab" && ${2:-} == "list" ]]; then
-  printf '%s\n' "${HERDR_STUB_TABS:-{\"result\":{\"tabs\":[]}}}"
+  if [[ -n ${HERDR_STUB_TABS:-} ]]; then
+    printf '%s\n' "$HERDR_STUB_TABS"
+  else
+    printf '%s\n' '{"result":{"tabs":[]}}'
+  fi
 fi
