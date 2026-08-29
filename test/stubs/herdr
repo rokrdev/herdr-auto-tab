@@ -12,3 +12,11 @@ if [[ ${1:-} == "tab" && ${2:-} == "list" ]]; then
     printf '%s\n' '{"result":{"tabs":[]}}'
   fi
 fi
+
+if [[ ${1:-} == "pane" && ${2:-} == "list" ]]; then
+  if [[ -n ${HERDR_STUB_PANES:-} ]]; then
+    printf '%s\n' "$HERDR_STUB_PANES"
+  else
+    printf '%s\n' '{"result":{"panes":[]}}'
+  fi
+fi

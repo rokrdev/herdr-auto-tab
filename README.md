@@ -12,6 +12,7 @@ still becomes `foo-*`.
 ## Features
 
 - Names tabs from the nearest Git-root basename and foreground command.
+- Disambiguates same-named projects in different paths with the parent directory.
 - Falls back to the current-directory basename outside a Git repository.
 - Supports fish, zsh, and Bash on macOS and Linux.
 - Leaves a tab alone after the user manually renames it for the active session.
@@ -114,6 +115,14 @@ hx      # foo-hx
 
 Manual tab labels win: if you rename `foo-fish` to `logs`, the plugin stops
 renaming that tab for the active shell session.
+
+### Same-named projects
+
+When Herdr has different project roots with the same basename open at once, the
+plugin adds one parent directory to avoid duplicate labels. For example,
+`~/projects/foo` and `~/default/foo` become `projects-foo-*` and
+`default-foo-*` respectively. The updated form is applied the next time a
+command starts in each affected tab.
 
 The shell hook only sees commands started in that terminal. Opening an app from
 Finder or the Dock does not affect the tab name. To name a GUI app launched from

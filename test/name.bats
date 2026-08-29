@@ -25,3 +25,14 @@ setup() {
   [ "$status" -eq 0 ]
   [ "$output" = "scratch" ]
 }
+
+@test "uses_parent_and_project_for_a_disambiguated_prefix" {
+  local project_dir="$BATS_TEST_TMPDIR/projects/foo"
+  mkdir -p "$project_dir"
+  git -C "$project_dir" init --quiet
+
+  run tab_rename_disambiguated_prefix "$project_dir"
+
+  [ "$status" -eq 0 ]
+  [ "$output" = "projects-foo" ]
+}
